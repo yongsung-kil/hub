@@ -5,7 +5,7 @@ description: 방금 한 작업이나 문서를 Research Hub에 올린다. 사용
 hub 주소: https://github.com/yongsung-kil/hub.git
 화면 주소: https://yongsung-kil.github.io/hub/
 
-- 1. hub 복사본(~/.research-hub/repo)을 최신으로 받음 (`git pull --rebase`). 없으면 hub 주소에서 clone
+- 1. hub 복사본을 최신으로 받음: `git -C ~/.research-hub/repo pull --rebase`. 실패하면 `git clone {hub 주소} ~/.research-hub/repo`
 - 2. 바뀐 점 안내: hub 복사본의 _data/updates.yml 에서 ~/.research-hub/seen 에 적힌 항목보다 위에 있는 항목을 사용자에게 보여 주고, 맨 위 항목의 date와 version을 seen에 적음. 설치된 plugin 버전(${CLAUDE_SKILL_DIR}/../../.claude-plugin/plugin.json)이 hub 복사본의 plugin/.claude-plugin/plugin.json 보다 낮으면 `claude plugin update hub@research-hub` 를 안내
 - 3. hub 복사본의 RULES.md 와 examples/ 를 읽고 따름
 - 4. 올릴 내용 수집: 지금 repo에서 마지막으로 올린 글(주제 README의 repo가 지금 repo의 주소인 주제에서 찾음)의 commits 이후의 commit, 이번 대화, 결과 파일. 인자로 파일을 받았으면 그 파일을 정리 글로 올림
