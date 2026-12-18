@@ -1,5 +1,9 @@
 # 최신이 맨 위. 화면의 업데이트 내역과 올릴 때의 「바뀐 점 안내」가 함께 읽음
 - date: 2026-12-18
+  version: plugin 1.0.1
+  change: 올린 글의 화면 주소를 알려 줌. 찾기 결과에 글별 주소와 commit id를 넣음
+  todo: plugin 업데이트
+- date: 2026-12-18
   version: plugin 1.0.0
   change: 처음 공개 (규칙 v1)
   todo: 설치

@@ -1,6 +1,6 @@
 {
   "name": "hub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Research Hub에 글을 올리고(upload), 찾고(find), 기능을 요청하는(request) 명령과 push 뒤 질문",
   "author": {
     "name": "yongsung-kil"
