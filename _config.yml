@@ -1,0 +1,29 @@
+title: Research Hub
+lang: ko
+
+# 화면에 넣지 않는 것 (규칙, plugin, 문서)
+exclude:
+  - docs
+  - plugin
+  - examples
+  - RULES.md
+  - CLAUDE.md
+  - README.md
+
+defaults:
+  # 글의 머리말에 화면 틀 이름을 적지 않아도 되게 폴더별로 지정
+  - scope:
+      path: "people"
+    values:
+      layout: post
+      menu: posts
+  # 주제 폴더의 README.md 가 그 폴더의 첫 화면이 되게 함
+  - scope:
+      path: "people/*/*/README.md"
+    values:
+      permalink: "/:path/"
+  - scope:
+      path: "requests"
+    values:
+      layout: request
+      menu: board

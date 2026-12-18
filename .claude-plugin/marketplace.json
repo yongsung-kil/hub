@@ -1,0 +1,14 @@
+{
+  "name": "research-hub",
+  "description": "동료들의 작업 요약을 모으는 Research Hub의 plugin",
+  "owner": {
+    "name": "yongsung-kil"
+  },
+  "plugins": [
+    {
+      "name": "hub",
+      "source": "./plugin",
+      "description": "Research Hub에 글을 올리고 찾는 명령"
+    }
+  ]
+}

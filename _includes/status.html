@@ -1,0 +1,1 @@
+<span class="badge {% case include.status %}{% when '요청' %}st-req{% when '진행 중' %}st-doing{% when '반영됨' %}st-done{% else %}st-hold{% endcase %}">{{ include.status | escape }}</span>

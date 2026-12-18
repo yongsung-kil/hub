@@ -1,0 +1,44 @@
+---
+layout: default
+---
+{%- assign topics = site.pages | where: "name", "README.md" | where_exp: "p", "p.path contains 'people/'" -%}
+{%- assign all = site.pages | where_exp: "p", "p.path contains 'people/'" | where_exp: "p", "p.type" | sort: "date" | reverse -%}
+{%- assign reqs = site.pages | where_exp: "p", "p.dir == '/requests/'" -%}
+{%- assign n1 = reqs | where: "status", "요청" | size -%}
+{%- assign n2 = reqs | where: "status", "진행 중" | size -%}
+<p class="lead">각자 repo에서 한 작업의 요약과 링크를 모아 둔 곳입니다.</p>
+<div class="cats">
+  <a class="cat" href="{{ '/people/' | relative_url }}">
+    <h3>글</h3>
+    <p class="cat-desc">동료들이 올린 실험과 정리</p>
+    <p class="cat-stat">주제 {{ topics | size }}개, 글 {{ all | size }}개</p>
+    <ul>
+      {% for e in all limit: 3 %}{% assign t = topics | where: "dir", e.dir | first %}
+      <li><span class="d">{{ e.date | date: "%m-%d" }}</span><span>{{ t.author | escape }}: {{ e.title | escape }}</span></li>
+      {% endfor %}
+    </ul>
+    <span class="more">카드로 보기</span>
+  </a>
+  <a class="cat c2" href="{{ '/guide/' | relative_url }}">
+    <h3>설명서</h3>
+    <p class="cat-desc">설치, 올리기, 찾기 방법</p>
+    <p class="cat-stat">7쪽</p>
+    <ul>
+      <li><span>설치 (처음 한 번)</span></li>
+      <li><span>올리기</span></li>
+      <li><span>찾기</span></li>
+    </ul>
+    <span class="more">설명서 보기</span>
+  </a>
+  <a class="cat c3" href="{{ '/updates/' | relative_url }}">
+    <h3>요청과 업데이트</h3>
+    <p class="cat-desc">기능 요청, 반영 내역, 업데이트 내역</p>
+    <p class="cat-stat">처리 중인 요청 {{ n1 | plus: n2 }}개</p>
+    <ul>
+      {% for u in site.data.updates limit: 3 %}
+      <li><span class="d">{{ u.date | date: "%m-%d" }}</span><span>{{ u.version | escape }}: {{ u.change | escape }}</span></li>
+      {% endfor %}
+    </ul>
+    <span class="more">모두 보기</span>
+  </a>
+</div>

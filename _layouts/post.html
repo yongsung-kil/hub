@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{%- comment -%} people/ 아래의 모든 파일에 적용. README.md 는 주제 화면, 나머지는 글 화면 {%- endcomment -%}
+{%- assign home = '/' | relative_url -%}
+{%- assign posts = '/people/' | relative_url -%}
+{%- assign topic = site.pages | where: "dir", page.dir | where: "name", "README.md" | first -%}
+
+{%- if page.name == "README.md" -%}
+{%- assign entries = site.pages | where: "dir", page.dir | where_exp: "p", "p.name != 'README.md'" | sort: "date" | reverse -%}
+<div class="crumb"><a href="{{ home }}">홈</a> / <a href="{{ posts }}">글</a> / {{ page.author | escape }} / {{ page.title | escape }}</div>
+<h2>{{ page.title | escape }}</h2>
+{% include tags.html tags=page.tags link=true %}
+<div class="box"><b>현재 결론</b>{{ page.summary | escape }}</div>
+{% if page.repo %}<p class="note">원본 repo: <a href="{{ page.repo }}">{{ page.repo }}</a></p>{% endif %}
+<h3 class="sec">글 {{ entries | size }}개</h3>
+<div class="rows">
+{% for e in entries %}{% include row.html e=e %}{% endfor %}
+</div>
+<div class="body">{{ content }}</div>
+
+{%- else -%}
+{%- assign repo = page.repo | default: topic.repo -%}
+<div class="crumb"><a href="{{ home }}">홈</a> / <a href="{{ posts }}">글</a> / {{ topic.author | escape }} / <a href="{{ topic.url | relative_url }}">{{ topic.title | escape }}</a> / {{ page.name | escape }}</div>
+<h2>{{ page.title | escape }}</h2>
+<div class="box"><b>요약</b>{{ page.summary | escape }}</div>
+<dl class="fields">
+  <dt>종류</dt><dd><span class="badge {% if page.type == '실험' %}exp{% else %}doc{% endif %}">{{ page.type }}</span></dd>
+  <dt>{% if page.type == '정리' %}최종 수정{% else %}날짜{% endif %}</dt><dd>{{ page.date | date: "%Y-%m-%d" }}</dd>
+  <dt>작성자</dt><dd>{{ topic.author | escape }}</dd>
+  {% if repo %}<dt>repo</dt><dd><a href="{{ repo }}">{{ repo }}</a></dd>{% endif %}
+  {% if page.commits %}<dt>commit</dt><dd>{% for c in page.commits %}<a class="sha" href="{{ repo }}/commit/{{ c }}" title="{{ c }}">{{ c | slice: 0, 7 }}</a>{% endfor %}</dd>{% endif %}
+  {% if page.source %}<dt>원본 문서</dt><dd><a href="{{ page.source }}">{{ page.source }}</a></dd>{% endif %}
+  {% if page.prev %}
+  {%- assign pv = site.pages | where: "dir", page.dir | where: "name", page.prev | first -%}
+  <dt>이전 글</dt><dd><a href="{{ page.prev | replace: '.md', '.html' }}">{{ pv.title | default: page.prev | escape }}</a></dd>
+  {% endif %}
+  {% if page.related %}
+  <dt>관련 글</dt><dd>
+    {% for r in page.related %}
+    {%- assign rpath = r | remove: '../../' | prepend: 'people/' -%}
+    {%- assign rp = site.pages | where: "path", rpath | first -%}
+    {%- assign rt = site.pages | where: "dir", rp.dir | where: "name", "README.md" | first -%}
+    <a href="{{ r | replace: 'README.md', '' | replace: '.md', '.html' }}">{% if rp %}{{ rt.author | escape }} / {{ rp.title | escape }}{% else %}{{ r | escape }}{% endif %}</a><br>
+    {% endfor %}
+  </dd>
+  {% endif %}
+</dl>
+<div class="body">{{ content }}</div>
+{%- endif -%}

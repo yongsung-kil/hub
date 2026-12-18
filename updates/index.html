@@ -1,0 +1,31 @@
+---
+layout: default
+title: 요청과 업데이트
+menu: board
+---
+{%- assign reqs = site.pages | where_exp: "p", "p.dir == '/requests/'" | sort: "date" | reverse -%}
+<div class="crumb"><a href="{{ '/' | relative_url }}">홈</a> / 요청과 업데이트</div>
+<h2>요청과 업데이트</h2>
+<p class="note">hub에 바라는 기능을 요청하고, 반영된 내용을 확인하는 곳입니다. 요청은 Claude Code에 <code>/hub:request 요청 내용</code> 을 입력하면 올라갑니다.</p>
+<h3 class="sec">기능 요청 {{ reqs | size }}개</h3>
+<div class="rows">
+{% for r in reqs %}
+  <a class="row wide" href="{{ r.url | relative_url }}">
+    <span class="d">{{ r.date | date: "%Y-%m-%d" }}</span>
+    {% include status.html status=r.status %}
+    <span><b>{{ r.title | escape }}</b>{% if r.answer %}<br><span class="s">{{ r.answer | escape }}</span>{% endif %}</span>
+    <span class="s">{{ r.author | escape }}</span>
+  </a>
+{% endfor %}
+</div>
+<h3 class="sec">업데이트 내역</h3>
+<div class="rows">
+{% for u in site.data.updates %}
+  <div class="row wide ver">
+    <span class="d">{{ u.date | date: "%Y-%m-%d" }}</span>
+    <code class="sha">{{ u.version | escape }}</code>
+    <span><b>{{ u.change | escape }}</b></span>
+    <span class="s">내가 할 일: {{ u.todo | escape }}</span>
+  </div>
+{% endfor %}
+</div>

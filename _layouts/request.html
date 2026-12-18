@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="crumb"><a href="{{ '/' | relative_url }}">홈</a> / <a href="{{ '/updates/' | relative_url }}">요청과 업데이트</a> / {{ page.title | escape }}</div>
+<h2>{{ page.title | escape }}</h2>
+<dl class="fields">
+  <dt>상태</dt><dd>{% include status.html status=page.status %}</dd>
+  <dt>요청한 날</dt><dd>{{ page.date | date: "%Y-%m-%d" }}</dd>
+  <dt>요청한 사람</dt><dd>{{ page.author | escape }}</dd>
+  {% if page.answer %}<dt>답</dt><dd>{{ page.answer | escape }}</dd>{% endif %}
+</dl>
+<div class="body">{{ content }}</div>

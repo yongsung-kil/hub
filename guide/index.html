@@ -1,0 +1,81 @@
+---
+layout: default
+title: 설명서
+menu: guide
+---
+<div class="crumb"><a href="{{ '/' | relative_url }}">홈</a> / 설명서</div>
+<div class="guide">
+  <ol class="toc"></ol>
+  <div>
+    <section class="slide" data-title="Research Hub 소개">
+      <h2>Research Hub</h2>
+      <p>각자 repo에서 한 작업의 요약과 링크를 한곳에 모읍니다.</p>
+      <ul>
+        <li>글은 Claude Code가 초안을 쓰고, 본인이 확인한 뒤 올립니다.</li>
+        <li>주로 AI가 관련 작업을 찾을 때 읽습니다.</li>
+        <li>사람은 이 사이트의 카드 화면에서 봅니다.</li>
+      </ul>
+    </section>
+    <section class="slide" data-title="설치 (처음 한 번)">
+      <h2>설치 (처음 한 번)</h2>
+      <p>Claude Code에 아래 2줄을 입력합니다.</p>
+      <pre>/plugin marketplace add https://github.com/yongsung-kil/hub.git
+/plugin install hub@research-hub</pre>
+      <p>올리기 명령, 찾기 명령, 요청 명령, push 뒤 질문이 함께 설치됩니다.</p>
+      <p>plugin을 새 버전으로 바꿀 때는 터미널에서 <code>claude plugin update hub@research-hub</code> 를 실행합니다.</p>
+    </section>
+    <section class="slide" data-title="올리기">
+      <h2>올리기</h2>
+      <div class="flow">
+        <span class="step">Claude Code로 push</span><span class="arr">→</span>
+        <span class="step">「hub에 올릴까요?」</span><span class="arr">→</span>
+        <span class="step">초안 확인</span><span class="arr">→</span>
+        <span class="step">hub에 올라감</span>
+      </div>
+      <ul>
+        <li>터미널에서 직접 push했다면 <code>/hub:upload</code> 를 입력합니다.</li>
+        <li>정리 문서는 <code>/hub:upload 파일이름</code> 으로 올립니다.</li>
+        <li>올리기 직전에 hub의 최신 규칙을 받아 오고, 바뀐 점이 있으면 알려 줍니다.</li>
+        <li>새 주제를 만들 때는 hub에 이미 쓰인 주제어를 보여 줍니다. 여러 사람이 단어를 통일해서 쓰면 관련 글을 함께 볼 수 있습니다.</li>
+      </ul>
+    </section>
+    <section class="slide" data-title="찾기">
+      <h2>찾기</h2>
+      <p>Claude Code에 그냥 물어보거나 <code>/hub:find 찾을 내용</code> 을 입력합니다.</p>
+      <pre>양자화 관련해서 누가 무엇을 했는지 hub에서 찾아 줘</pre>
+      <ul>
+        <li>AI는 글의 머리말(요약, 주제어, 링크)만 먼저 읽습니다.</li>
+        <li>필요한 글만 본문을 읽고, 글에 적힌 commit id로 원본 repo의 commit까지 갑니다.</li>
+        <li>찾는 일은 값싼 모델이 맡아서 토큰을 아낍니다.</li>
+      </ul>
+    </section>
+    <section class="slide" data-title="글 종류 2개">
+      <h2>글 종류 2개</h2>
+      <table>
+        <tr><th>종류</th><th>무엇인가</th><th>내용이 바뀌면</th></tr>
+        <tr><td>실험</td><td>한 번 한 작업의 기록</td><td>새 파일로 올림</td></tr>
+        <tr><td>정리</td><td>최신 상태를 유지하는 문서</td><td>기존 파일을 고치고 수정 기록을 남김</td></tr>
+      </table>
+    </section>
+    <section class="slide" data-title="폴더 구조">
+      <h2>폴더 구조</h2>
+      <pre>people/
+  person1/                      GitHub 계정 이름
+    양자화-reliability/         주제 폴더 (카드 1장)
+      README.md                 주제 요약과 현재 결론
+      2026-12-18_실험1.md       실험 글
+      2026-12-20_실험2.md
+      정리_지표-계산법.md       정리 글</pre>
+    </section>
+    <section class="slide" data-title="기능 요청">
+      <h2>기능 요청</h2>
+      <p>hub에 바라는 기능은 Claude Code에 입력합니다.</p>
+      <pre>/hub:request 그림 파일도 함께 올리고 싶음</pre>
+      <ul>
+        <li>요청과 처리 상태는 「요청과 업데이트」 화면에 표시됩니다.</li>
+        <li>반영된 내용은 업데이트 내역에 올라가고, 다음에 올릴 때 바뀐 점을 알려 줍니다.</li>
+      </ul>
+    </section>
+    <div class="slide-nav" hidden><button id="slidePrev">이전</button><span id="slideNo"></span><button id="slideNext">다음</button></div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+<header class="site-head">
+  <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav>
+    <a href="{{ '/people/' | relative_url }}"{% if page.menu == 'posts' %} class="on"{% endif %}>글</a>
+    <a href="{{ '/guide/' | relative_url }}"{% if page.menu == 'guide' %} class="on"{% endif %}>설명서</a>
+    <a href="{{ '/updates/' | relative_url }}"{% if page.menu == 'board' %} class="on"{% endif %}>요청과 업데이트</a>
+  </nav>
+</header>
+<main class="page">
+{{ content }}
+</main>
+<script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body>
+</html>

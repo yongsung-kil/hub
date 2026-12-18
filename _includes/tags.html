@@ -1,0 +1,10 @@
+{%- comment -%} 주제어. link=true 면 누를 때 글 화면으로 가서 그 주제어만 보여 줌 {%- endcomment -%}
+<div class="tags"><span class="tag-label">주제어</span>
+{%- for g in include.tags -%}
+{%- if include.link -%}
+<a class="tag" href="{{ '/people/' | relative_url }}?tag={{ g | url_encode }}">{{ g | escape }}</a>
+{%- else -%}
+<span class="tag" data-tag="{{ g | escape }}">{{ g | escape }}</span>
+{%- endif -%}
+{%- endfor -%}
+</div>

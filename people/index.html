@@ -1,0 +1,36 @@
+---
+layout: default
+title: 글
+menu: posts
+---
+{%- assign topics = site.pages | where: "name", "README.md" | where_exp: "p", "p.path contains 'people/'" -%}
+{%- assign all = site.pages | where_exp: "p", "p.path contains 'people/'" | where_exp: "p", "p.type" | sort: "date" | reverse -%}
+<div class="crumb"><a href="{{ '/' | relative_url }}">홈</a> / 글</div>
+<h2>글</h2>
+<p class="note">카드 1장은 주제 폴더 1개입니다. 주제어를 누르면 그 단어를 쓴 여러 사람의 주제를 함께 봅니다.</p>
+<div class="tagbar" id="tagBar"><span class="tag-label">주제어</span></div>
+<div class="controls">
+  <input id="q" type="search" placeholder="검색: 주제, 사람, 주제어, 결론">
+  <div class="chips" id="typeChips"><button data-type="전체" class="on">전체</button><button data-type="실험">실험</button><button data-type="정리">정리</button></div>
+  <select id="person"><option>전체</option></select>
+</div>
+<div class="grid" id="cards">
+{% for t in topics %}
+  {%- assign entries = site.pages | where: "dir", t.dir | where_exp: "p", "p.name != 'README.md'" | sort: "date" -%}
+  {%- assign nexp = entries | where: "type", "실험" | size -%}
+  {%- assign ndoc = entries | where: "type", "정리" | size -%}
+  {%- assign last = entries | last -%}
+  <a class="card" href="{{ t.url | relative_url }}" data-topic="{{ t.url }}" data-person="{{ t.author | escape }}" data-tags="{{ t.tags | join: '|' | escape }}" data-types="{% if nexp > 0 %}실험{% endif %} {% if ndoc > 0 %}정리{% endif %}" data-text="{{ t.title | escape }} {{ t.author | escape }} {{ t.summary | escape }} {{ t.tags | join: ' ' | escape }} {% for e in entries %}{{ e.title | escape }} {{ e.summary | escape }} {% endfor %}">
+    <div class="who">{{ t.author | escape }}</div>
+    <h3>{{ t.title | escape }}</h3>
+    <div class="sum">{{ t.summary | escape }}</div>
+    {% include tags.html tags=t.tags %}
+    <div class="meta"><span>{% if nexp > 0 %}실험 {{ nexp }}{% endif %}{% if nexp > 0 and ndoc > 0 %}, {% endif %}{% if ndoc > 0 %}정리 {{ ndoc }}{% endif %}</span><span>{% if last %}최근 {{ last.date | date: "%Y-%m-%d" }}{% endif %}</span></div>
+  </a>
+{% endfor %}
+</div>
+<p class="note" id="noCards" hidden>조건에 맞는 주제가 없습니다.</p>
+<h3 class="sec" id="recentTitle">최근 글</h3>
+<div class="rows" id="recent">
+{% for e in all limit: 200 %}{% assign t = topics | where: "dir", e.dir | first %}{% include row.html e=e t=t %}{% endfor %}
+</div>

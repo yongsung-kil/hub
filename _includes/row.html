@@ -1,0 +1,7 @@
+{%- comment -%} 글 목록의 한 줄. e: 글, t: 주제 README (주면 사람과 주제 이름도 보여 줌) {%- endcomment -%}
+<a class="row" href="{{ include.e.url | relative_url }}" data-type="{{ include.e.type }}"{% if include.t %} data-topic="{{ include.t.url }}"{% endif %}>
+  <span class="d">{{ include.e.date | date: "%Y-%m-%d" }}</span>
+  <span class="badge {% if include.e.type == '실험' %}exp{% else %}doc{% endif %}">{{ include.e.type }}</span>
+  <span><b>{{ include.e.title | escape }}</b>{% if include.t %} <span class="s">{{ include.t.author | escape }} / {{ include.t.title | escape }}</span>{% endif %}<br><span class="s">{{ include.e.summary | escape }}</span></span>
+  <span class="shas">{% for c in include.e.commits %}<code class="sha" title="{{ c }}">{{ c | slice: 0, 7 }}</code>{% endfor %}</span>
+</a>
